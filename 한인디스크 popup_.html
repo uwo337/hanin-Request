@@ -1,0 +1,309 @@
+<html><head>
+<title>클럽</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" language="JavaScript" src="/template/club/skin/basic/script/default.js"></script>
+<script type="text/javascript" language="JavaScript" src="/template/club/skin/basic/script/formchk.js"></script>
+<!-- <script type="text/javascript" language="JavaScript" src="/template/club/skin/basic/script/prototype.js"></script> -->
+<script type="text/javascript" language="JavaScript" src="/template/script/jquery-1.8.2.min.js"></script>
+<link rel="stylesheet" type="text/css" href="/template/club/skin/basic/script/style.css">
+<style type="text/css">
+<!--
+body, table, tr, td, select, input, textarea {
+	font-family:굴림체, seoul, arial, verdana; font-size:9pt; color:#000000;
+}
+.font {font-size: 11px; font-family:돋움, seoul, arial, verdana; line-height: 130%;}
+-->
+</style>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<script language="JavaScript">
+<!--
+window.focus();
+
+turnOnLayer = function(objLayerId) {
+	var objLayer = $(objLayerId);
+	objLayer.style.display='block';
+}
+turnOffLayer = function(objLayerId) {
+	$(objLayerId).style.display='none';
+}
+
+function dnStart(no){
+	var btn_name="dnBtn_"+no;
+	$.ajax({
+		type : 'POST',
+		url : '/club/basic/bbs.php',
+		data : "pgAction=web_down&clubid=bullseye&bbscode=145104993547444&fileidx="+no,
+		dataType : "json",
+		error:function(data){
+			alert("Download Error");
+		},
+		success:function(data){
+			var ospData = data;
+			if( ospData.retCode == "OK"){
+				//보유패킷 업데이트
+				document.getElementById('nowPacket').innerHTML=ospData.resPacket;
+				document.getElementById(btn_name).innerHTML="전송중";
+				document.getElementById('downFrame').src="http://"+ospData.fileHost+"/f_down.php?code="+ospData.code;
+			}else{
+				switch(ospData.retCode){
+					case "NotExistFile" :
+						alert(ospData.retMsg);
+						document.getElementById(btn_name).innerHTML="다운불가";
+					break;
+					case "SvrVolumeFail" :
+						alert(ospData.retMsg);
+						document.getElementById(btn_name).innerHTML="서버장애";
+					break;
+					default : alert(ospData.retMsg);
+				}
+			}
+		}
+	});
+}
+function dnPStart(no){
+	if(confirm("현재 해당자료는 패킷(소진시 포인트)만 다운로드가 가능합니다.\n계속 진행하시겠습니까?")){
+		var btn_name="dnBtn_"+no;
+		$.ajax({
+			type : 'POST',
+			url : '/club/basic/bbs.php',
+			data : "pgAction=web_down&clubid=bullseye&bbscode=145104993547444&fileidx="+no,
+			dataType : "json",
+			error:function(data){
+				alert("Download Error");
+			},
+			success:function(data){
+				var ospData = data;
+				if( ospData.retCode == "OK"){
+					//보유패킷 업데이트
+					document.getElementById('nowPacket').innerHTML=ospData.resPacket;
+					document.getElementById(btn_name).innerHTML="전송중";
+					document.getElementById('downFrame').src="http://"+ospData.fileHost+"/f_down.php?code="+ospData.code;
+				}else{
+					switch(ospData.retCode){
+						case "NotExistFile" :
+							alert(ospData.retMsg);
+							document.getElementById(btn_name).innerHTML="다운불가";
+						break;
+						case "SvrVolumeFail" :
+							alert(ospData.retMsg);
+							document.getElementById(btn_name).innerHTML="서버장애";
+						break;
+						default : alert(ospData.retMsg);
+					}
+				}
+			}
+		});
+	}
+}
+//-->
+</script>
+<div style="padding:5px 10px 10px 10px;">
+
+<table height="100%" cellspacing="0" cellpadding="0" width="100%" border="0">
+	<tbody><tr>
+		<td>
+			<table cellspacing="0" cellpadding="0" width="100%" border="0">
+				<tbody><tr>
+					<td bgcolor="#3D973C" height="10" colspan="3"></td>
+				</tr>
+				<tr>
+					<td><img src="/template/file/skin/hanin/images/web/file_down.gif"></td>
+					<td width="100%" style="padding-left:30px;">
+						<table cellspacing="0" cellpadding="0" border="0">
+							<tbody><tr>
+								<td><img src="/template/file/skin/hanin/images/web/file_packet.gif" align="absmiddle">&nbsp;:</td>
+								<td style="padding-left:5px;"><span id="nowPacket">0</span>P</td>
+								<td width="30"></td>
+								<td><img src="/template/file/skin/hanin/images/web/file_memtype.gif" align="absmiddle">&nbsp;:</td>
+								<td style="padding-left:5px;">정액회원</td>
+							</tr>
+							<tr>
+								<td colspan="5" height="5"></td>
+							</tr>
+							<tr>
+								<td><img src="/template/file/skin/hanin/images/web/file_remain_time.gif" align="absmiddle">&nbsp;:</td>
+								<td style="padding-left:5px;">25-08-31 08:25</td>
+								<td></td>
+								<td><img src="/template/file/skin/hanin/images/web/file_info.gif" align="absmiddle">&nbsp;:</td>
+								<td style="padding-left:5px;">2개 / 5.1GB</td>
+							</tr>
+						</tbody></table>
+					</td>
+					<td><img src="/template/file/skin/hanin/images/web/file_charge.gif"></td>
+				</tr>
+				<tr>
+					<td bgcolor="#3D973C" height="10" colspan="3"></td>
+				</tr>
+			</tbody></table>
+		</td>
+	</tr>
+	<tr>
+		<td align="center">
+			<div style="margin:10px 0 10px 0;">
+				<img src="/template/file/skin/hanin/images/web/top_banner.jpg" title="ActiveX 실행이 불가능한 MAC,Tablet 등에서 한인디스크 웹다운로더를 통해 파일을 내려받으실 수 있습니다. ">
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<td valign="top" align="middle" height="100%">
+			<table width="100%" border="0" cellspacing="2" cellpadding="0" align="center" bgcolor="#FFFFFF">
+				<tbody><tr>
+					<td valign="top" align="center" style="background: url(/template/file/skin/hanin/images/view/bg_top.gif) repeat-x center top;">
+						<table width="100%" border="0" cellspacing="0" cellpadding="0">
+						<!-- 원본 파일 리스트 -->
+							<tbody><tr>
+								<td>
+									<table width="100%" border="0" cellspacing="0" cellpadding="0">
+										<tbody><tr>
+											<td height="1" bgcolor="#D6D6D6" colspan="3"></td>
+										</tr>
+										<tr>
+											<td width="1" bgcolor="#CDD5DE"></td>
+											<td align="center" bgcolor="#f0f2f5">
+												<table width="100%" border="0" cellspacing="0" cellpadding="0">
+													<tbody><tr>
+														<td bgcolor="#FFFFFF">
+															<table width="100%" border="0" cellspacing="0" cellpadding="0">
+																<tbody><tr>
+																	<td>
+																		<table width="100%" border="0" cellspacing="0" cellpadding="0">
+																			<tbody><tr>
+																				<td width="100%" align="center">
+																					<div style="background:#D4D0C8;border-left:1px solid #FFFFFF;border-top:1px solid #FFFFFF;height:20px;line-height:22px;"><font class="login_13" color="#000000">파일명</font></div>
+																				</td>
+																				<td width="70" align="center" nowrap="" style="border-left:1px solid #808080;">
+																					<div style="background:#D4D0C8;border-left:1px solid #FFFFFF;border-top:1px solid #FFFFFF;height:20px;line-height:22px;"><font class="login_13" color="#000000">패킷</font></div>
+																				</td>
+																				<td width="110" align="center" nowrap="" style="border-left:1px solid #808080;">
+																					<div style="background:#D4D0C8;border-left:1px solid #FFFFFF;border-top:1px solid #FFFFFF;height:20px;line-height:22px;"><font class="login_13" color="#000000">파일용량</font></div>
+																				</td>
+																				<td width="85" align="center" nowrap="" style="border-left:1px solid #808080;">
+																					<div style="background:#D4D0C8;border-left:1px solid #FFFFFF;border-top:1px solid #FFFFFF;height:20px;line-height:22px;"><font class="login_13" color="#000000">다운로드</font></div>
+																				</td>
+																				<td width="32" align="center" nowrap="" style="border-left:1px solid #808080;">
+																					<div style="background:#D4D0C8;border-left:1px solid #FFFFFF;border-top:1px solid #FFFFFF;height:20px;line-height:22px;"></div>
+																				</td>
+																			</tr>
+																		</tbody></table>
+																	</td>
+																</tr>
+																<tr>
+																	<td height="1" bgcolor="#808080"></td>
+																</tr>
+																<tr>
+																	<td>
+																		<div style="overflow-y:scroll;height:190px;width:100%;">
+																			<table width="100%" cellpadding="0" cellspacing="0" border="0">
+																				<tbody><tr bgcolor="#FFFFFF">
+																					<td align="center" style="border:1px dashed #EEEEEE;" onmouseover="this.style.background='#F5F7F8'" onmouseout="this.style.background='#FFFFFF'">
+																						<table width="100%" cellpadding="0" cellspacing="0" border="0">
+																							<tbody><tr>
+																								<td height="32" width="15" align="center" nowrap=""></td>
+
+<! 집중 시작>
+																								<td align="left">
+<img src="/template/file/skin/hanin/images/bbs/filelist_icon.gif" align="absmiddle">&nbsp;<font class="filelist_filename">개그 콘서트2.E74.250601.1080p-HANIN.mp4</font>
+																								</td>
+
+																								<td align="center" width="90" nowrap=""><font class="filelist_cnt" color="#FF4E00">3,300 P</font></td>
+																								<td align="center" width="90" nowrap=""><font class="filelist_num">3.2GB</font></td>
+																								<td align="center" width="100" nowrap=""><span id="dnBtn_6879021"><img src="/template/file/skin/hanin/images/web/down_start.gif" onclick="javascript:dnStart(6879021)" style="cursor:pointer;"></span></td>
+																								<td align="center" width="7" nowrap=""></td>
+																							</tr>
+																						</tbody></table>
+																					</td>
+																				</tr>
+																				<tr bgcolor="#FFFFFF">
+																					<td align="center" style="border:1px dashed #EEEEEE;" onmouseover="this.style.background='#F5F7F8'" onmouseout="this.style.background='#FFFFFF'">
+																						<table width="100%" cellpadding="0" cellspacing="0" border="0">
+																							<tbody><tr>
+																								<td height="32" width="15" align="center" nowrap=""></td>
+																								<td align="left">
+<img src="/template/file/skin/hanin/images/bbs/filelist_icon.gif" align="absmiddle">&nbsp;<font class="filelist_filename">개그 콘서트2.E74.250601.720p-HANIN.mp4</font>
+																								</td>
+
+<! 집중 끝>
+																								<td align="center" width="90" nowrap=""><font class="filelist_cnt" color="#FF4E00">1,899 P</font></td>
+																								<td align="center" width="90" nowrap=""><font class="filelist_num">1.9GB</font></td>
+																								<td align="center" width="100" nowrap=""><span id="dnBtn_6879022"><img src="/template/file/skin/hanin/images/web/down_start.gif" onclick="javascript:dnStart(6879022)" style="cursor:pointer;"></span></td>
+																								<td align="center" width="7" nowrap=""></td>
+																							</tr>
+																						</tbody></table>
+																					</td>
+																				</tr>
+																			</tbody></table>
+																		</div>
+																	</td>
+																</tr>
+																<tr>
+																	<td height="1" bgcolor="#D0D0D0"></td>
+																</tr>
+																<tr>
+																	<td height="1"></td>
+																</tr>
+															</tbody></table>
+														</td>
+													</tr>
+													<tr>
+														<td align="center">
+															<table width="100%" border="0" cellspacing="0" cellpadding="0" style="background:url('/template/file/skin/hanin/images/view/filelist_foot_bg.gif') repeat-x;">
+																<tbody><tr>
+																	<td height="3"></td>
+																</tr>
+															</tbody></table>
+														</td>
+													</tr>
+												</tbody></table>
+											</td>
+											<td width="1" bgcolor="#CDD5DE"></td>
+										</tr>
+									</tbody></table>
+								</td>
+							</tr>
+						<!-- 원본 파일 리스트 -->
+							<tr>
+								<td height="1" bgcolor="#D6D6D6"></td>
+							</tr>
+							<tr>
+								<td height="10"></td>
+							</tr>
+							<tr>
+								<td>
+									<div style="padding:10px 20px 10px 15px;border:1px solid #DDDDDD;background:#F9F9F9;">
+									<table width="100%" cellpadding="0" cellspacing="0" border="0">
+										<tbody><tr>
+											<td height="20"><img src="/template/file/skin/hanin/images/web/arrow.gif" align="absmiddle">&nbsp;&nbsp;<font class="filelist_filename" color="#666666">패킷으로 다운로드 하신 컨텐츠는 내가받은자료 목록에서 <font color="#3366FF">3일 이내 10회까지 무료 다운로드</font>가 가능합니다.</font></td>
+										</tr>
+										<tr>
+											<td height="20"><img src="/template/file/skin/hanin/images/web/arrow.gif" align="absmiddle">&nbsp;&nbsp;<font class="filelist_filename" color="#666666">파일의 다운로드 진행상태 및 이어받기등은 사용중인 브라우저의 다운로드 매니저를 통해 이용을 해주시기 바랍니다.</font></td>
+										</tr>
+										<tr>
+											<td height="20"><img src="/template/file/skin/hanin/images/web/arrow.gif" align="absmiddle">&nbsp;&nbsp;<font class="filelist_filename" color="#666666">ActiveX 실행이 가능한 윈도우 PC를 사용중인 회원께서는 보다 안정적인 한인 다운로더로 이용을 해주시기 바랍니다.</font></td>
+										</tr>
+									</tbody></table>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<iframe name="downFrame" id="downFrame" width="0" height="0" frameborder="0" style="display:none;"></iframe>
+								</td>
+							</tr>
+						</tbody></table>
+					</td>
+				</tr>
+			</tbody></table>
+		</td>
+	</tr>
+</tbody></table>
+</div>
+
+
+
+<script language="JavaScript">
+var cluburlby64 = "aHR0cDovL2NsdWJzLmhhbmluZGlzay5jb20vYnVsbHNleWUv";
+</script>
+<script language="JavaScript">
+var myClubGo_Domain = "http://clubs.hanindisk.com";
+</script></body></html>

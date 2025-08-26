@@ -1,0 +1,1652 @@
+
+<html>
+<head>
+<title>클럽</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" language="JavaScript" src="/template/club/skin/basic/script/default.js"></script>
+<script type="text/javascript" language="JavaScript" src="/template/club/skin/basic/script/formchk.js"></script>
+<!-- <script type="text/javascript" language="JavaScript" src="/template/club/skin/basic/script/prototype.js"></script> -->
+<script type="text/javascript" language="JavaScript" src="/template/script/jquery-1.8.2.min.js"></script>
+<link rel="stylesheet" type="text/css" href="/template/club/skin/basic/script/style.css">
+<style type='text/css'>
+<!--
+body, table, tr, td, select, input, textarea {
+	font-family:굴림체, seoul, arial, verdana; font-size:9pt; color:#000000;
+}
+.font {font-size: 11px; font-family:돋움, seoul, arial, verdana; line-height: 130%;}
+-->
+</style>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<!-- <script type="text/javascript" language="JavaScript" src="/template/script/httpRequest.js"></script> -->
+<script language="JavaScript">
+	function viewSimple(url){
+		displaySimpleLayer();
+		parent.document.getElementById('simpleFrame').src=url;
+	}
+
+	function displaySimpleLayer(){
+		parent.document.getElementById('simpleLayer').style.display="block";
+	}
+function upTopUrl( uri ){
+	parent.document.body.scrollTop=0;
+	document.location.href=uri;
+}
+
+function viewDownLog(clubid,bbscode,idx){
+	var uri = "log_list.php?pgAction=downLog&clubid="+clubid+"&bbscode="+bbscode+"&idx="+idx;
+	newPopUrl(uri,idx,820,670);
+}
+
+function newPopUrl(uri,idx,width,height){
+	var sleft = (screen.width - width)/2;
+	var stop = (screen.height - height)/2-20;
+	window.open(uri,idx,"toolbar=no,status=yes,scrollbars=yes,width="+width+",height="+height+",top="+ stop +",left="+ sleft);
+}
+
+function srchFormChk(f){
+	var str = "userid,name,title";
+	if(!chkBoxMulti(f,str,"검색조건을 한개 이상 선택해주세요")) return;
+	else if(!chkBlank(f.s_val,"검색어를 적어주세요")) return;
+	else f.submit();
+}
+
+function noRecom(){
+	alert("이미 추천하셨습니다.");
+}
+
+function showLive(pathIdx) {
+	var width = 802;
+	var height = 452;
+	var sleft = (screen.width - width)/2;
+	var stop = (screen.height - height)/2-20;
+	var url = "http://bbs.hanindisk.com/player/?pgAction=play&code="+pathIdx;
+	window.open(url,"playerG","toolbar=no,status=no,scrollbars=no,width="+width+",height="+height+",top="+ stop +",left="+ sleft);
+}
+
+function LoadView(){
+	parent.Init_clubbody(0);
+	document.getElementById('commentFrame').src = "/club/basic/bbs.php?pgAction=clist&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709";
+}
+window.onload=LoadView;
+
+function Loadcomment()
+{
+	if(document.getElementById('commentFrame').src!="about:blank")
+	{
+		document.getElementById('commentFrame').style.height = commentFrame.document.body.scrollHeight;
+		parent.Init_clubbody(1);
+		commentFrame.myconload();
+		/**
+		*   뷰 페이지에서 내용과 리스트 사이 간격을 조정하기 위한 코드 BY JongSeok (2007-11-28)
+		*/
+		document.getElementById('viewBox').style.height = 0;
+	}
+}
+
+function allCheck()
+{
+	var f = document.forms['listform'];
+	if(typeof(f.chk_list) == 'object') {
+		if(f.allchk.checked) {
+			if(f.chk_list.length) for (var i=0;i<f.chk_list.length;i++) f.chk_list[i].checked=true;
+			else f.chk_list.checked=true
+		} else {
+			if(f.chk_list.length) for (var i=0;i<f.chk_list.length;i++) f.chk_list[i].checked=false;
+			else  f.chk_list.checked=false;
+		}
+	} else {
+		if(f.allchk.checked) {
+			alert('선택할 글이 없습니다.');f.allchk.checked = false;return;
+		} else return;
+	}
+}
+
+function actSelect(val)
+{
+	var f = document.forms['listform'];
+
+	var i,j;
+	var arr_chk_list = new Array();
+	if(typeof(f.chk_list) == 'object')
+	{
+		if(f.chk_list.length)
+		{
+			for(i=0,j=0;i<f.chk_list.length;i++)
+			{
+				if(f.chk_list[i].checked==true)
+				{
+					arr_chk_list[j] = f.chk_list[i].value;
+					j++;
+				}
+			}
+			if(!j)
+			{
+				alert('글을 선택하여 주세요.');
+				return;
+			}
+			else
+				f.arr_chk_list.value = arr_chk_list.join('@');
+		}
+		else if(!f.chk_list.checked)
+		{
+			alert('글을 선택하여 주세요.');
+			return;
+		}
+
+		if(val =="control_move" && !f.target_bbscode.value)
+		{
+			alert('이동할 게시판을 선택해 주세요.');
+			return;
+		}
+		f.pgAction.value =val;
+		f.action="?";
+		f.submit();
+
+	} else {
+		alert('선택할 글이 없습니다.'); return;
+	}
+}
+
+	function downFile(type){
+		if(type=="fast"){
+			mmsv_downloadFileNoIE();
+		}else if(type="coupon"){
+			mmsv_downloadFileCoupon();
+		}
+		return;
+	}
+
+function my_FileCart(){
+	var f = document.forms['cart_form'];
+	f.submit();
+}
+
+function webDownPop(){
+	web_downloadFile();
+}
+
+function getOhMyPacket(){
+	var f = document.forms['omp_form'];
+	f.submit();
+}
+
+turnOnLayer = function(objLayerId) {
+	var objLayer = $(objLayerId);
+	objLayer.style.display='block';
+}
+turnOffLayer = function(objLayerId) {
+	$(objLayerId).style.display='none';
+}
+
+</script>
+<form method="get" action="" name="listform" style="margin:0">
+	<input type="hidden" name="clubid" value="bullseye">
+	<input type="hidden" name="chk_list" value="1445709">
+	<input type="hidden" name="bbscode" value="144669988281515">
+	<input type="hidden" name="pgAction" value="">
+	<input type="hidden" name="arr_chk_list">
+	<input type="hidden" name="subject" value="">
+	<input type="hidden" name="start" value="0">
+	<input type="hidden" name="list_scale" value="20">
+</form>
+<div id="userInfoLayer" style="position:absolute; left:0px; top:0px; width:120px; height:110px; z-index:10; visibility: hidden;"></div>
+<table width="770" height="100%" border="0" cellpadding="0" cellspacing="0">
+	<tr><td height="5" colspan="2"></td></tr>
+	<tr>
+		<td width="10"></td>
+		<td valign="top" id="viewBox">
+			<table width="760" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td>
+						<table width="760" border="0" cellpadding="0" cellspacing="0">
+							<tr>
+								<td bgcolor="#FFFFFF" style="padding-left:10px;border-top:1px solid #EEEEEE;border-bottom:1px solid #EEEEEE;height:32px;">
+									<table width="100%" border="0" cellpadding="0" cellspacing="0">
+										<tr>
+											<td width="100%">
+												<img src="/template/club/skin/basic/images/bar_title_ic.gif" align="absmiddle">&nbsp;<a href="/club/basic/bbs.php?clubid=bullseye&bbscode=144669988281515"><font color="#F26284"><strong>┏ 최신외국영화</strong></font> : 자료실</a>
+											</td>
+											<td style="padding-right:13px;" nowrap>
+												<a href="javascript:my_FileCart()"><img src="/template/club/skin/basic/images/board/filecart_btn.gif" align="absmiddle" ></a>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr><td height="5"></td></tr>
+				<tr>
+					<td>
+						<table width="760" border="0" cellspacing="0" cellpadding="0">
+							<!--일반클럽의 게시물 시작-->
+							<tr>
+								<td>
+									<!-- 게시물정보 테이블 시작 -->
+									<table width="760" border="0" cellspacing="0" cellpadding="0">
+											<tr>
+												<td height="2" background="/template/club/skin/basic/images/board/board_top.gif"></td>
+											</tr>
+										<tr>
+											<td background="/template/club/skin/basic/images/board/board_bg.gif">
+												<table width="742" border="0" align="center" cellpadding="0" cellspacing="0">
+													<tr>
+														<td >
+															<table width="100%" border="0" cellpadding="0" cellspacing="0">
+																<tr>
+																	<td height="26" valign="middle" align="" style="padding-top:5;padding-left:15;" width="100%">
+																		<div style="position:relative;">
+																			<div style="position:absolute;width:720px;top:-10px;">
+																				
+																				<a  href="javascript:;" onClick="document.location.reload();" class="bbs_title"> 레이드 2 Raid.2.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+																			</div>
+																		</div>
+																	</td>
+																</tr>
+															</table>
+														</td>
+													</tr>
+
+												</table>
+											</td>
+										</tr>
+										<tr><td height="4" background="/template/club/skin/basic/images/board/board_bg.gif"></td></tr>
+										<form name="mmsvFormTrans" method="post" target="mmsvIFrame" action="/club/basic/bbs.php">
+										<input type="hidden" name="clubid" value="bullseye">
+										<input type="hidden" name="bbscode" value="144669988281515">
+										<input type="hidden" name="idx" value="1445709">
+										<input type="hidden" name="dval" value="">
+										<input type="hidden" name="pgAction" value="">
+										<input type="hidden" name="mmsv_mode">
+										<input type="hidden" name="mmsv_files">
+										<input type="hidden" name="mmsv_folders">
+										<input type="hidden" name="mmsv_trans_folder" value="">
+										<input type="hidden" name="mmsv_trans_file" value="">
+										<input type="hidden" name="dist_req_cnt" value="">
+										<tr>
+											<td background="/template/club/skin/basic/images/board/board_bg.gif">
+												<table width="735" border="0" align="center" cellpadding="0" cellspacing="0">
+													<tr>
+														<td width="7"><img src="/template/club/skin/basic/images/board/file_list_left.gif" width="7" height="35"></td>
+														<td width="721" colspan="2" background="/template/club/skin/basic/images/board/file_list_bg.gif">
+															<table width="721" border="0" cellspacing="0" cellpadding="0">
+																<tr>
+																	<td width="40" align="center" nowrap><input type="checkbox" name="chkall" style="vertical-align:-2px;border:0;" onClick="mmsv_checkAll(false);"></td>
+																	<td width="100%" align="center" style="padding-top:3px;"><font class="file_tag">파일명</font></td>
+																	<td width="90" align="center" style="padding-top:3px;" nowrap><font class="file_tag">사용패킷</font></td>
+																	<td width="90" align="center" style="padding-top:3px;" nowrap><font class="file_tag">상태(크기)</font></td>
+																		<td width="80" align="center" style="padding-top:3px;" nowrap><font class="file_tag">Play</font></td>
+																</tr>
+															</table>
+														</td>
+														<td width="7"><img src="/template/club/skin/basic/images/board/file_list_right.gif" width="7" height="35"></td>
+													</tr>
+													<tr background="/template/club/skin/basic/images/board/file_list_bg_03.gif">
+														<td colspan="4" background="/template/club/skin/basic/images/board/file_list_bg_03.gif" style="padding-left:2px;">
+															<table width="730" border="0" cellspacing="0" cellpadding="0">
+																<tr  onmouseover="this.style.background='#E9F3F5'" onmouseout="this.style.background='#FFFFFF'">
+																	<td width="47" height="31" align="center" style="padding-left:4px;" nowrap><input type="checkbox" name="mmsv_trans_file" id="2720609274" value="/||Raid.2.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX].mp4||6911117" onClick="mmsv_checkFile()" style="vertical-align:-2px;border:0;" ></td>
+																	<td width="100%" valign="middle"><img src="/template/club/skin/basic/images/file.gif" width="15" height="13" style="vertical-align: -2px" align="absmiddle"> <font color="#333333" class="bbs_none">Raid.2.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX].mp4</font></td>
+																	<td width="90" align="center" style="padding-left:6px;" nowrap><font class="filelist_num">2,595 패킷</font></td>
+																	<td width="90" align="center" style="padding-left:6px;" nowrap><font class="filelist_num">완료(3GB)</font></td>
+																		<td width="80" align="center" style="padding-right:4px;" nowrap><button class="vodEnable" onClick="showLive('6911117'); return false;" title="새창으로 바로재생">PLAY</button></td>
+																</tr>
+																<tr>
+																	<td colspan="7" style="border-bottom:1px dashed #EEEEEE;"></td>
+																</tr>
+																<tr  onmouseover="this.style.background='#E9F3F5'" onmouseout="this.style.background='#FFFFFF'">
+																	<td width="47" height="31" align="center" style="padding-left:4px;" nowrap><input type="checkbox" name="mmsv_trans_file" id="198901" value="/||Raid.2.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX].smi||6911118" onClick="mmsv_checkFile()" style="vertical-align:-2px;border:0;" ></td>
+																	<td width="100%" valign="middle"><img src="/template/club/skin/basic/images/file.gif" width="15" height="13" style="vertical-align: -2px" align="absmiddle"> <font color="#333333" class="bbs_none">Raid.2.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX].smi</font></td>
+																	<td width="90" align="center" style="padding-left:6px;" nowrap><font class="filelist_num">0 패킷</font></td>
+																	<td width="90" align="center" style="padding-left:6px;" nowrap><font class="filelist_num">완료(194KB)</font></td>
+																		<td width="80" align="center" style="padding-right:4px;" nowrap><button class="vodDisable" title="Disabled">PLAY</button></td>
+																</tr>
+																<tr>
+																	<td colspan="7" style="border-bottom:1px dashed #EEEEEE;"></td>
+																</tr>
+															</table>
+														</td>
+													</tr>
+													<tr>
+														<td height="1" colspan="4" bgcolor="#B7B7B7"></td>
+													</tr>
+													<tr>
+														<td colspan="4">
+															<div style="border-left:1px solid #FFFFFF;border-right:1px solid #FFFFFF;border-bottom:1px solid #FFFFFF;background:#FFFFFF;">
+															<div style="border-left:1px solid #989898;border-right:1px solid #989898;border-bottom:1px solid #989898;background:#F9F9F9;">
+																<table>
+																	<tr>
+																		<td width="280" class="bbs_none" style="padding-left:8px;"><img src="/template/file/skin/hanin/images/bbs/gray_arrow.gif" align="absmiddle">&nbsp;&nbsp;<font color="#555555">선택한 파일개수: <b><span  id="checkCount">0</span></b> 개&nbsp;&nbsp;&nbsp;<img src="/template/file/skin/hanin/images/bbs/gray_arrow.gif" align="absmiddle">&nbsp;파일용량 : <b><span  id="checkSize">0 Byte</span></b></font></td>
+																		<td width="446" >
+																			<table border="0" align="right" cellpadding="0" cellspacing="0" style="padding:0 0 2px 0;">
+																				<tr>
+																					<td style="padding-right:3px;">
+																						<div style="padding-top:5px;">
+																							<table border="0" cellpadding="0" cellspacing="0">
+																								<tr>
+																									<td style="padding-right:5px;"><a href="javascript:webDownPop()" class="none"><img src="/template/club/skin/basic/images/board/down_btn_nosetup.gif" title="무설치 다운로드"></a></td>
+																									<td><a href="javascript:downFile('fast')" class="none"><img src="/template/club/skin/basic/images/board/down_btn_active.gif" title="한인 다운로더 전용 다운로드"></a></td>
+																								</tr>
+																							</table>
+																						</div>
+																					</td>
+																					<td style="padding-right:5px;"></td>
+																					<td style="padding-right:3px;"></td>
+																				</tr>
+																			</table>
+																		</td>
+																	</tr>
+																</table>
+															</div>
+															</div>
+														</td>
+													</tr>
+												</table>
+											</td>
+										</tr>
+										</form>
+										<tr><td height="4" background="/template/club/skin/basic/images/board/board_bg.gif"></td></tr>
+										<tr><td><img src="/template/club/skin/basic/images/board/board_bottom.gif" width="760" height="3"></td></tr>
+									</table>
+									<!-- 게시물정보 테이블 끝 -->
+								</td>
+							</tr>
+							<!--일반클럽의 게시물 끝-->
+							<!-- 폼시작 -->
+							<form method="post" action="" name="mmsvFormWrite" target="mmsvIFrame">
+							<input type="hidden" name="clubid" value="bullseye">
+							<input type="hidden" name="bbscode" value="144669988281515">
+							<input type="hidden" name="pgAction" value="mmsv_add">
+							<input type="hidden" name="mmsv_files" value="">
+							<input type="hidden" name="idx" value="1445709">
+							<input type="hidden" name="start" value="">
+							<input type="hidden" name="dist_req_cnt" value="">
+							<tr><td height="5"></td></tr>
+							<tr>
+								<td>
+									<!-- 파일업로드 테이블 시작 -->
+									<div id="div_addfile" name="div_addfile" style='display:none;'>
+										<table width="760" border="0" cellpadding="0" cellspacing="1" bgcolor="#989898">
+											<tr>
+												<td bgcolor="#FFFFFF">
+													<table width="758" border="0" cellspacing="0" cellpadding="0">
+														<tr><td height="2"></td></tr>
+														<tr>
+															<td height="22" bgcolor="#EDEDED" style="padding-left:5px;"><font color="#EE5A00"><strong><img src="/template/club/skin/basic/images/edit/upload_icon.gif" width="10" height="12" align="absmiddle">
+																파일업로드</strong></font></td>
+														</tr>
+														<tr><td>&nbsp;</td></tr>
+														<tr>
+															<td>
+																<table width="740" border="0" align="center" cellpadding="0" cellspacing="0">
+																	<tr valign="top">
+																		<td width="640">
+																			<select name="mmsv_upload_list" size="8" style="width:630; background-color:#F5F5F5;" multiple class="textarea">
+																				<option value='#'>---------------------------------------------- 첨부될 파일 목록 ------------------------------------------------</option>
+																			</select>
+																		</td>
+																		<td width="100">
+																			<table width="95" border="0" align="right" cellpadding="0" cellspacing="0">
+																				<tr>
+																					<td height="23" valign="top"><a href="javascript:void(0)" onClick="javascript:mmsv_Upload_Insert(); return false;" class="none"><img src="/template/club/skin/basic/images/edit/file_add.gif" width="95" height="22"></a></td>
+																				</tr>
+																				<tr>
+																					<td height="23" valign="top"><a href="javascript:void(0)" onClick="javascript:mmsv_UploadRemove(); return false;" class="none"><img src="/template/club/skin/basic/images/edit/file_del.gif" width="95" height="22"></a></td>
+																				</tr>
+																				<tr>
+																					<td height="23" valign="top"><a href="javascript:void(0)" onClick="javascript:mmsv_UploadSelect('select'); return false;" class="none"><img src="/template/club/skin/basic/images/edit/file_select.gif" width="95" height="22"></a></td>
+																				</tr>
+																				<tr>
+																					<td height="23" valign="top"><a href="javascript:void(0)" onClick="javascript:mmsv_UploadSelect('unselect'); return false;" class="none"><img src="/template/club/skin/basic/images/edit/file_select_02.gif" width="95" height="22"></a></td>
+																				</tr>
+																				<tr>
+																					<td height="23" valign="top"><a href="javascript:void(0)" onClick="javascript:mmsv_Upload_Add_Make(); return false;" class="none"><img src="/template/club/skin/basic/images/edit/upload_start.gif" width="95" height="22"></a></td>
+																				</tr>
+																			</table>
+																		</td>
+																	</tr>
+																</table>
+															</td>
+														</tr>
+														<tr><td height="5"></td></tr>
+													</table>
+												</td>
+											</tr>
+										</table>
+									</div>
+									<!-- 파일업로드 테이블 끝 -->
+								</td>
+							</tr>
+							</form>
+
+							<tr><td>&nbsp;</td></tr>
+							<!-- 본문내용 -->
+							<tr><td style="padding-left:15;padding-right:15"><BR><IMG onLoad="if(this.width > 730 ) this.width=730;" border=0 src="http://clubs.hanindisk.com/bullseye/data/2025/06/26/__175095494563107.jpg"><BR><BR><IMG onLoad="if(this.width > 730 ) this.width=730;" border=0 src="http://clubs.hanindisk.com/bullseye/data/2025/06/26/__175095495392001.jpg"><BR></td></tr>
+							<tr><td>&nbsp;</td></tr>
+
+
+							<tr><td height="5"></td></tr>
+							<tr>
+								<td>
+									<table width="760" height="30" border="0" cellpadding="0" cellspacing="0">
+										<tr>
+											<td width="400">
+												<a href="javascript:noSvc()" class="none"><img src="/template/club/skin/basic/images/board/write_btn.gif"></a>
+												<a href="?pgAction=form_reply&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709" class="none"><img src="/template/club/skin/basic/images/board/rewrite_btn.gif"></a>
+												<a href="javascript:noSvc()" class="none"><img src="/template/club/skin/basic/images/board/modify_btn.gif"></a>
+												<a href="javascript:noSvc()" class="none"><img src="/template/club/skin/basic/images/board/delete_btn.gif"></a>
+											</td>
+											<td width="360" align="right">
+												<a href="?pgAction=recom&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709" class="none"><img src="/template/club/skin/basic/images/board/recommand_btn.gif"></a>
+												<a href="?pgAction=list&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709" class="none"><img src="/template/club/skin/basic/images/board/list_btn.gif"></a>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<tr><td>&nbsp;</td></tr>
+							<tr id="commentTr">
+								<td>
+									<!-- 댓글달기 테이블 시작 -->
+									<table width="760" border="0" cellpadding="0" cellspacing="1" bgcolor="#CFCFCF">
+										<tr>
+											<td width="760" height="29" bgcolor="#E1E2E2">
+												<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+													<tr>
+														<form method="post" name="cform">
+														<input type="hidden" name="go_url" value="L2NsdWIvYmFzaWMvYmJzLnBocD9wZ0FjdGlvbj12aWV3Jmxpc3RfY291bnQ9MSZjbHViaWQ9YnVsbHNleWUmYmJzY29kZT0xNDQ2Njk5ODgyODE1MTUmbGlzdF9zY2FsZT0zMCZiYnNfdmlld19tb2RlPTAmc3RhcnQ9MCZpZHg9MTQ0NTcwOQ==">
+														</form>
+														<td width="400" style="padding-left:10px;">
+															<img src="/template/club/skin/basic/images/board/comment_text_icon.gif" align="absmiddle">
+																<font color="#2C2C2C">현재 <strong>4</strong>개의
+																댓글이 등록되어 있습니다. <a href="javascript:showComment();"><font color="#FF657E">[<span  id="bt_show">닫기</span>]</font></a></font>
+														</td>
+														<td width="350" align="right" style="padding-right:10px;">
+															<a href="javascript:giftPoint('ppoppo3377','bullseye')" class="none"><img src="/template/club/skin/basic/images/btn/present_mypop.gif" align="absmiddle"></a>
+														</td>
+													</tr>
+												</table>
+											</td>
+										</tr>
+										<tr>
+											<td bgcolor="#F7F7F7">
+												<div id="comment_view" name="comment_view" style='display:block;'>
+													<table  border="0" align="center" cellpadding="0" cellspacing="0">
+														<tr>
+															<td><iframe onLoad="Loadcomment();" width="758" height="0" frameborder="0" hspace="0" vspace="0" id="commentFrame" name="commentFrame" src="about:blank" scrolling="no"></iframe></td>
+														</tr>
+													</table>
+												</div>
+											</td>
+										</tr>
+									</table>
+									<!-- 댓글달기 테이블 끝 -->
+								</td>
+							</tr>
+							<tr><td height="5"></td></tr>
+							<tr>
+								<td>
+									<table width="760" height="30" border="0" cellpadding="0" cellspacing="0">
+										<tr>
+											<td width="400">
+												<a href="javascript:noSvc()" class="none"><img src="/template/club/skin/basic/images/board/write_btn.gif" ></a>
+												<a href="?pgAction=form_reply&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709" class="none"><img src="/template/club/skin/basic/images/board/rewrite_btn.gif"></a>
+												<a href="javascript:noSvc()" class="none"><img src="/template/club/skin/basic/images/board/modify_btn.gif"></a>
+												<a href="javascript:noSvc()" class="none"><img src="/template/club/skin/basic/images/board/delete_btn.gif"></a>
+											</td>
+											<td width="360" align="right">
+												<a href="?pgAction=recom&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709" class="none"><img src="/template/club/skin/basic/images/board/recommand_btn.gif"></a>
+												<a href="?pgAction=list&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709" class="none"><img src="/template/club/skin/basic/images/board/list_btn.gif"></a>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr><td>&nbsp;</td></tr>
+			</table>
+		</td>
+	</tr>
+	<!-- ## 글리스트 ## -->
+	<tr><td height="20" colspan="2"></td></tr>
+	<tr>
+		<td width="10"></td>
+		<td valign="top">
+			<table width="760" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td>
+						<!--글목록 테이블 시작 -->
+						<table width="760" border="0" cellspacing="0" cellpadding="0">
+							<tr>
+								<td>
+									<table width="100%" border="0" cellspacing="0" cellpadding="0">
+										<tr>
+											<td height="2" bgcolor="#06AC9D" colspan="6"></td>
+											<td height="2" bgcolor="#A4B510" colspan="14"></td>
+										</tr>
+										<tr>
+											<td height="1" bgcolor="#DBD7E7" colspan="20"></td>
+										</tr>
+										<tr style="background:url(/template/myinfo/images/tb_bg.gif) repeat-x;">
+											<td width="55" align="center"><font color="#222222"  class="clubBbsTitle">번호</font></td>
+											<td width="1" align="center"><img src="/template/myinfo/images/tab_bar.gif" width="1" height="30"></td>
+											<td align="center"><font color="#222222"  class="clubBbsTitle">제목</font></td>
+											<td width="1" align="center"><img src="/template/myinfo/images/tab_bar.gif" width="1" height="30"></td>
+											<td width="65" align="center"><font color="#222222"  class="clubBbsTitle">작성자</font></td>
+											<td width="1"><img src="/template/myinfo/images/tab_bar.gif" width="1" height="30"></td>
+											<td width="85" align="center"><font color="#222222"  class="clubBbsTitle">간편보기</font></td>
+											<td width="1"><img src="/template/myinfo/images/tab_bar.gif" width="1" height="30"></td>
+											<td width="60" align="center"><font color="#222222"  class="clubBbsTitle">상태</font></td>
+											<td width="1"><img src="/template/myinfo/images/tab_bar.gif" width="1" height="30"></td>
+												<!-- <font color="#222222"  class="clubBbsTitle">추천수</font> -->
+										</tr>
+										<tr>
+											<td height="1" bgcolor="#DEDEDE" colspan="20"></td>
+										</tr>
+										<tr>
+											<td height="2" bgcolor="#EEEEEE" colspan="20"></td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<div id='ListOverView' style='border-style:solid;border-width:1;position:absolute;font-size:8pt; font-family:verdana;visibility:hidden;z-index:10'></div>
+									<table width="760" border="0" cellspacing="0" cellpadding="0">
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12390</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12390' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=0&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445710');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12390','http://clubs.hanindisk.com/bullseye/data/2025/06/26/__175095497849567.thumb');" onMouseOut="document.getElementById('preView_12390').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=0&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445710");' class='list_title'><font color=>러브 미 Love.Me.2024.1080p.BluRay.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>&nbsp;<img src='/template/club/skin/basic/images/board_new_icon.gif' align='absmiddle'>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=0&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445710');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.7GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num"><img src="/template/club/skin/basic/images/board/now.gif" align="right"  style="vertical-align: -1px"></font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12389' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=1&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12389','http://clubs.hanindisk.com/bullseye/data/2025/06/26/__175095494563107.thumb');" onMouseOut="document.getElementById('preView_12389').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=1&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709");' class='list_title'><font color=>레이드 2 Raid.2.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>&nbsp;<img src='/template/club/skin/basic/images/board_new_icon.gif' align='absmiddle'>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=1&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445709');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2.5GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12388</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12388' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=2&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445459');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12388','http://clubs.hanindisk.com/bullseye/data/2025/06/25/__175088403638259.thumb');" onMouseOut="document.getElementById('preView_12388').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=2&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445459");' class='list_title'><font color=>베이비걸 Babygirl.2024.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=2&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445459');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2.1GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12387</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12387' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=3&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445458');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12387','http://clubs.hanindisk.com/bullseye/data/2025/06/25/__175088391250577.thumb');" onMouseOut="document.getElementById('preView_12387').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=3&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445458");' class='list_title'><font color=>브레이킹 아이스 The.Breaking.Ice.2023.1080p.BluRay.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=3&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445458');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.8GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12386</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12386' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=4&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445214');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12386','http://clubs.hanindisk.com/bullseye/data/2025/06/24/__175079790364663.thumb');" onMouseOut="document.getElementById('preView_12386').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=4&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445214");' class='list_title'><font color=>크레아투라.Creatura.2023.1080p.WEBRip.x264.AAC-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=4&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445214');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.8GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12385</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12385' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=5&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445205');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12385','http://clubs.hanindisk.com/bullseye/data/2025/06/24/__175079658565791.thumb');" onMouseOut="document.getElementById('preView_12385').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=5&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445205");' class='list_title'><font color=>난장판이 된 사건사고：똥범벅 크루즈 Trainwreck.Poop.Cruise.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=5&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1445205');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12384</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12384' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=6&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444800');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12384','http://clubs.hanindisk.com/bullseye/data/2025/06/23/__175066326524170.thumb');" onMouseOut="document.getElementById('preView_12384').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=6&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444800");' class='list_title'><font color=>페니키안 스킴 The.Phoenician.Scheme.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=6&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444800');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.9GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12383</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12383' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=7&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444795');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12383','http://clubs.hanindisk.com/bullseye/data/2025/06/22/__175066036288302.thumb');" onMouseOut="document.getElementById('preView_12383').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=7&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444795");' class='list_title'><font color=>디아블로 Diablo.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[6]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=7&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444795');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.7GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12382</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12382' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=8&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444446');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12382','http://clubs.hanindisk.com/bullseye/data/2025/06/21/__175051984290068.thumb');" onMouseOut="document.getElementById('preView_12382').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=8&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444446");' class='list_title'><font color=>스톰스케리 마야 Stormskerry.Maja.2024.1080p.WEBRip.x264.AAC-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=8&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444446');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2.7GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12381</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12381' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=9&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444260');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12381','http://clubs.hanindisk.com/bullseye/data/2025/06/20/__175045640769780.thumb');" onMouseOut="document.getElementById('preView_12381').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=9&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444260");' class='list_title'><font color=>쏘우 톤 Sew.Torn.2024.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=9&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444260');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.8GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12380</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12380' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=10&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444236');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12380','http://clubs.hanindisk.com/bullseye/data/2025/06/20/__175043764214927.thumb');" onMouseOut="document.getElementById('preView_12380').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=10&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444236");' class='list_title'><font color=>더 달콤살벌한 Semi-Soeter.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=10&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444236');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.7GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12379</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12379' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=11&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444235');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12379','http://clubs.hanindisk.com/bullseye/data/2025/06/20/__175043758440700.thumb');" onMouseOut="document.getElementById('preView_12379').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=11&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444235");' class='list_title'><font color=>겨울왕국：브로드웨이 뮤지컬 Frozen.The.Hit.Broadway.Musical.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=11&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444235');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2.1GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12378</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12378' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=12&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444234');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12378','http://clubs.hanindisk.com/bullseye/data/2025/06/20/__175043752071075.thumb');" onMouseOut="document.getElementById('preView_12378').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=12&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444234");' class='list_title'><font color=>그렌펠 화재 사건：진실 속으로 Grenfell.Uncovered.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=12&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1444234');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.9GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12377</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12377' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=13&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443929');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12377','http://clubs.hanindisk.com/bullseye/data/2025/06/19/__175034079960271.thumb');" onMouseOut="document.getElementById('preView_12377').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=13&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443929");' class='list_title'><font color=>썸머 오브 69.Summer.Of.69.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=13&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443929');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.9GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12376</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12376' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=14&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443928');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12376','http://clubs.hanindisk.com/bullseye/data/2025/06/19/__175034072313493.thumb');" onMouseOut="document.getElementById('preView_12376').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=14&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443928");' class='list_title'><font color=>파이널 데스티네이션 블러드라인.Final.Destination.Bloodlines.2025.RE.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=14&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443928');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12375</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12375' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=15&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443926');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12375','http://clubs.hanindisk.com/bullseye/data/2025/06/19/__175034001095716.thumb');" onMouseOut="document.getElementById('preView_12375').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=15&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443926");' class='list_title'><font color=>더 몽키 The.Monkey.2025.1080p.BluRay.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=15&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443926');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.8GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12374</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12374' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=16&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443925');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12374','http://clubs.hanindisk.com/bullseye/data/2025/06/19/__175033996315851.thumb');" onMouseOut="document.getElementById('preView_12374').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=16&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443925");' class='list_title'><font color=>노보케인 Novocaine.2025.1080p.BluRay.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=16&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443925');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12373</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12373' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=17&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443924');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12373','http://clubs.hanindisk.com/bullseye/data/2025/06/19/__175033991591526.thumb');" onMouseOut="document.getElementById('preView_12373').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=17&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443924");' class='list_title'><font color=>내 곁에 있어 줘 Wish.You.Were.Here.2025.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=17&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443924');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.8GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12372</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12372' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=18&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443923');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12372','http://clubs.hanindisk.com/bullseye/data/2025/06/19/__175033986599298.thumb');" onMouseOut="document.getElementById('preView_12372').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=18&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443923");' class='list_title'><font color=>A MINECRAFT MOVIE 마인크래프트 무비 A.Minecraft.Movie.2025.1080p.BluRay.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=18&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443923');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.9GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12371</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12371' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=19&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443509');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12371','http://clubs.hanindisk.com/bullseye/data/2025/06/17/__175019182443474.thumb');" onMouseOut="document.getElementById('preView_12371').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=19&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443509");' class='list_title'><font color=>페이Faye.2024.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=19&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443509');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.7GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12370</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12370' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=20&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443465');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12370','http://clubs.hanindisk.com/bullseye/data/2025/06/17/__175016902633036.thumb');" onMouseOut="document.getElementById('preView_12370').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=20&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443465");' class='list_title'><font color=>일하는 세포 Cells.At.Work.2024.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[3]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=20&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443465');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12369</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12369' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=21&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443463');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12369','http://clubs.hanindisk.com/bullseye/data/2025/06/17/__175016899046967.thumb');" onMouseOut="document.getElementById('preView_12369').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=21&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443463");' class='list_title'><font color=>샐리 Sally.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=21&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443463');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.9GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12368</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12368' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=22&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443462');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12368','http://clubs.hanindisk.com/bullseye/data/2025/06/17/__175016894763018.thumb');" onMouseOut="document.getElementById('preView_12368').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=22&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443462");' class='list_title'><font color=>페이Faye.2024.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=22&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443462');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.7GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12367</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12367' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=23&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443260');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12367','http://clubs.hanindisk.com/bullseye/data/2025/06/16/__175009524699402.thumb');" onMouseOut="document.getElementById('preView_12367').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=23&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443260");' class='list_title'><font color=>틴 솔저 Tin.Soldier.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>&nbsp;<img src='/template/club/skin/basic/images/board_hot_icon.gif' width='16' height='5' align='absmiddle'>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=23&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1443260');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.6GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12366</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12366' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=24&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442768');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12366','http://clubs.hanindisk.com/bullseye/data/2025/06/14/__174991483131824.thumb');" onMouseOut="document.getElementById('preView_12366').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=24&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442768");' class='list_title'><font color=>백설공주 Snow.White.2025.1080p.BluRay.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=24&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442768');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12365</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12365' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=25&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442766');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12365','http://clubs.hanindisk.com/bullseye/data/2025/06/14/__174991477412563.thumb');" onMouseOut="document.getElementById('preView_12365').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=25&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442766");' class='list_title'><font color=>일하는 세포 Hataraku.Saibou.2024.1080p.WEB-DL.Japanese.WEB-DL.HEVC.x265.5.1-BONE</a>
+														</font>
+&nbsp;<font class='b_reply'>[3]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=25&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442766');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.5GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12364</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12364' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=26&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442578');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12364','http://clubs.hanindisk.com/bullseye/data/2025/06/13/__174983673247297.thumb');" onMouseOut="document.getElementById('preView_12364').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=26&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442578");' class='list_title'><font color=>폴아웃 Cesium.Fallout.2024.1080p.BluRay.x264.AAC5.1-[YTS.MX] </a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>&nbsp;<img src='/template/club/skin/basic/images/board_hot_icon.gif' width='16' height='5' align='absmiddle'>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=26&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442578');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2.5GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12363</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12363' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=27&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442515');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12363','http://clubs.hanindisk.com/bullseye/data/2025/06/13/__174982384215335.thumb');" onMouseOut="document.getElementById('preView_12363').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=27&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442515");' class='list_title'><font color=>최애의 아이 더 파이널 액트 Oshi.No.Ko.The.Final.Act.2024.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[3]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=27&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442515');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">2.4GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12362</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12362' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=28&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442514');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12362','http://clubs.hanindisk.com/bullseye/data/2025/06/13/__174982379658179.thumb');" onMouseOut="document.getElementById('preView_12362').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=28&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442514");' class='list_title'><font color=>클라운 인 어 콘필드 Clown.In.A.Cornfield.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[5]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=28&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442514');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.8GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+										<tr height="30" onMouseOver="this.style.background='#F9F9F9'" onMouseOut="this.style.background='#FFFFFF'">
+											<td width="60" align="center"><font class="b_num">12361</font></td>
+											<td width="1"></td>
+											<td >
+												<table width="100%" cellpadding="0" cellspacing="3" border="0">
+												<tr>
+													<td>
+														<div style='position:absolute;visibility:hidden;'>
+															<div id='preView_12361' style='border-style:solid;border-width:1;position:relative;visibility:hidden;z-index:10'></div>
+														</div>
+														<a href="javascript:upTopUrl('?pgAction=view&list_count=29&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442513');" class='none'><img src="/template/club/skin/basic/images/board/file_icon.gif" align="absmiddle"  style="vertical-align: -1px" onMouseOver="ListimgView('preView_12361','http://clubs.hanindisk.com/bullseye/data/2025/06/13/__174982375519321.thumb');" onMouseOut="document.getElementById('preView_12361').style.visibility = 'hidden'" style="cursor:pointer"></a>
+														<img src='/template/file/images/play_icon.gif'>
+														<span >														
+														<a href='javascript:upTopUrl("?pgAction=view&list_count=29&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442513");' class='list_title'><font color=>서머 오브 69 Summer.Of.69.2025.1080p.WEBRip.x264.AAC5.1-[YTS.MX]</a>
+														</font>
+&nbsp;<font class='b_reply'>[4]</font>														</span>
+
+													</td>
+												</tr>
+												</table>
+											</td>
+											<td width="1"></td>
+											<td width="65" align="center">
+													<font class="club_regmem">익명</font>
+											</td>
+											<td width="1"></td>
+											<td width="90" align="center"><font color="#333333" class="list_count"><a href="javascript:viewSimple('bbs.php?pgAction=viewSimple&list_count=29&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0&start=0&idx=1442513');" class="cbtn_simple_pop">간편보기</a></td>
+											<td width="1"></td>
+											<td width="60" align="center"><font color="#333333" class="list_count">1.9GB</font></td>
+												<!-- <font color="#669933" class="list_num">0</font> -->
+										</tr>
+										<tr bgcolor="#C2C4CC">
+											<td height="1" colspan="13"></td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<table width="760" border="0" cellspacing="0" cellpadding="0">
+									<tr>
+										<td height="35" bgcolor="#F6F6F6">
+											<table width="700" border="0" align="center" cellpadding="0" cellspacing="0">
+											<tr><td align="center"><font color='#333333'>&nbsp;&nbsp;<b><font color='#000000'>1</font></b>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=30&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;2&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=60&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;3&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=90&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;4&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=120&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;5&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=150&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;6&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=180&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;7&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=210&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;8&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=240&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;9&nbsp;</a>&nbsp; <img src='/template/club/skin/basic/images/sero_line.gif' width='1' height='12' align='absmiddle'> &nbsp;<a href='/club/basic/bbs.php?start=270&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class=list_page>&nbsp;10&nbsp;</a>&nbsp;&nbsp;&nbsp;<a href='/club/basic/bbs.php?start=300&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class='page_num'>다음 <img src='/template/club/skin/basic/images/icon_nnext.gif' border='0' align='absmiddle'></a>&nbsp;&nbsp;<a href='/club/basic/bbs.php?start=12360&clubid=bullseye&bbscode=144669988281515&list_scale=30&bbs_view_mode=0' class='page_num'>마지막 <img src='/template/club/skin/basic/images/icon_next.gif' border='0' align='absmiddle'></a></font></td></tr>
+											</table>
+										</td>
+									</tr>
+									<tr><td height="1" bgcolor="#C2C4CC"></td></tr>
+									</table>
+								</td>
+							</tr>
+							</form>
+							<tr>
+								<td>&nbsp;</td>
+							</tr>
+						</table>
+						<!-- 글목록 테이블 끝 -->
+					</td>
+				</tr>
+				<tr><td>&nbsp;</td></tr>
+			</table>
+		</td>
+	</tr>
+</table>
+<form method="post" action="" name="cart_form" target="cart_frame">
+<input type="hidden" name="pgAction" value="in_mycart">
+<input type="hidden" name="clubid" value="bullseye">
+<input type="hidden" name="bbscode" value="144669988281515">
+<input type="hidden" name="idx" value="1445709">
+</form>
+<iframe name="cart_frame" id="cart_frame" style="display:none;" src="about:blank"></iframe>
+<form method="post" action="" name="down_form" target="down_frame" >
+<input type="hidden" name="contents">
+</form>
+<iframe name="down_frame" id="down_frame" src="about:blank" style="display:none;"></iframe>
+<script language="JavaScript">
+	function showComment() {
+		if(document.all.comment_view.style.display=="none") {
+			document.all.comment_view.style.display="block";
+			document.all.bt_show.innerHTML = '닫기';
+		} else {
+			document.all.comment_view.style.display="none";
+			document.all.bt_show.innerHTML = '펼치기';
+		}
+		parent.Init_clubbody(1);
+	}
+
+	function addfileView() {
+		if(document.all.div_addfile.style.display=="none") document.all.div_addfile.style.display="block";
+		else document.all.div_addfile.style.display="none";
+		parent.Init_clubbody(1);
+	}
+</script>
+<script language="javascript" src="/mmsv/mmsv.js"></script>
+<script language="javascript">
+	mmsv_checkAll(true);
+</script>
+<div id='imgOverView' style='border-style:solid;border-width:1;position:absolute;font-size:8pt; font-family:verdana;visibility:hidden;z-index:10'></div>
+</body>
+</html>
+
+<script language="JavaScript">
+var cluburlby64 = "aHR0cDovL2NsdWJzLmhhbmluZGlzay5jb20vYnVsbHNleWUv";
+</script>
+<script language="JavaScript">
+var myClubGo_Domain = "http://clubs.hanindisk.com";
+</script>

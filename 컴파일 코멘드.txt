@@ -1,0 +1,13 @@
+
+
+pyinstaller --noconfirm --windowed --onefile  --name "Han-Request" --add-data "han_board_table.html;." --add-data "han_board_table2.html;."  --icon=han_requester.ico han_requester.py
+
+
+
+pyinstaller --noconfirm --windowed --onefile --name "Han-Auto" --icon=han_icon.ico han_main.py
+
+
+
+pyinstaller --noconfirm  --onefile --name "Han-Auto-Debug" --icon=han_icon.ico han_main.py
+
+

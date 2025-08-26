@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>업로드 오토봇 입력 페이지</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 20px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    input[name="prefix"] {
+      width: 150px;
+    }
+    input[name="title"] {
+      width: 600px;
+    }
+    textarea[name="body"] {
+      height: 300px;
+    }
+    textarea[name="imagename"], textarea[name="filename"] {
+      height: 100px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🟢 A팀 업로드 오토봇 입력 페이지</h2>
+
+  <form>
+
+    <label for="prefix">말머리 (최대 7자)</label>
+    <input type="text" id="prefix" name="prefix" maxlength="7">
+
+    <label for="title">제목 (최대 256자 / 60칸 표시)</label>
+    <input type="text" id="title" name="title" maxlength="256">
+
+    <label for="body">본문 (텍스트 + 이미지 JSON, 에디터 크기)</label>
+    <textarea id="body" name="body" placeholder='예: {"img_server1.jpg": "실제파일명.jpg"}'></textarea>
+
+    <label for="imagename">이미지명 (JSON 형식)</label>
+    <textarea id="imagename" name="imagename" placeholder='예: {"boax_img123.jpg": "real_img.jpg"}'></textarea>
+
+    <label for="filename">파일명 (JSON 형식)</label>
+    <textarea id="filename" name="filename" placeholder='예: {"boax_data456.zip": "real_file.zip"}'></textarea>
+
+  </form>
+
+</body>
+</html>
